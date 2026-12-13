@@ -52,8 +52,81 @@ search accuracy and execution time.
 - Git and GitHub
 - Make
 
-## Project Type
+## Installation
 
-University team project (2026).
+The project runs on Linux or Ubuntu through WSL.
 
-This repository presents the project as part of my portfolio.
+Install the required dependencies:
+
+```bash
+sudo apt update
+sudo apt install build-essential pkg-config libopencv-dev
+```
+
+Build both programs:
+
+```bash
+make build/search build/verify
+```
+
+## Usage
+
+Download the HPatches and MIRFlickr datasets separately
+and adjust the dataset paths to match your local setup.
+
+### Image Retrieval
+
+Example using Exact Search:
+
+```bash
+./build/search \
+-hp "$HOME/datasets/hpatches/hpatches-sequences-release" \
+-mir "$HOME/datasets/mirflickr/mirflickr" \
+-split split.txt \
+-vocab 256 -S 500 -D 1000 \
+-set test -seed 1 \
+-exact \
+-o results.txt
+```
+
+### Geometric Verification
+
+```bash
+./build/verify \
+-hp "$HOME/datasets/hpatches/hpatches-sequences-release" \
+-mir "$HOME/datasets/mirflickr/mirflickr" \
+-split split.txt -vocab 256 -S 500 \
+-D 1000 -set validation \
+-exact -C 50 \
+-rho 0.8 -tau 3 -T 2000 \
+-p 0.99 -adaptive 1 -seed 1 \
+-o verification_results.txt
+```
+
+## Evaluation
+
+The search algorithms were evaluated in terms of:
+
+- Recall@5 and Recall@10
+- Mean Average Precision (mAP@10)
+- Search time
+- Performance with increasing database size
+- Retrieval accuracy before and after geometric verification
+
+Experiments also examined the effect of illumination
+and viewpoint changes on image retrieval.
+
+## Repository Structure
+
+- `src/` - C++ source files
+- `include/` - Header files
+- `Makefile` - Build configuration
+- `split.txt` - Dataset split configuration
+
+## Credits
+
+Developed collaboratively by two undergraduate students
+at the National and Kapodistrian University of Athens.
+
+This repository is a portfolio copy of the original
+academic team project.
